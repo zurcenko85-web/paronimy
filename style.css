@@ -1,0 +1,601 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(145deg, #e6e0f0 0%, #d1c4e0 100%);
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    padding: 30px;
+}
+
+h1 {
+    color: #4a235a;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    font-size: 2rem;
+}
+
+/* ПАРОНИМ ДНЯ */
+.word-of-day {
+    background: linear-gradient(145deg, #fcf3e6, #fef5e7);
+    border-radius: 30px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-left: 10px solid #e67e22;
+}
+
+.word-of-day h3 {
+    color: #e67e22;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.word-of-day-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* ПРОГРЕСС */
+.progress-section {
+    margin-bottom: 20px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.progress-container {
+    background: #f0f0f0;
+    border-radius: 30px;
+    height: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #7d3c98, #a569bd);
+    height: 100%;
+    width: 0%;
+    transition: width 0.5s ease;
+    border-radius: 30px;
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    color: #555;
+}
+
+/* СИНХРОНИЗАЦИЯ */
+.cloud-sync {
+    background: #e8f4f8;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 2px dashed #3498db;
+}
+
+.sync-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.cloud-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 5px;
+    font-weight: 600;
+}
+
+.cloud-btn:hover {
+    background: #2980b9;
+}
+
+/* НАВИГАЦИЯ */
+.mode-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #f0f0f0;
+    padding-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    padding: 12px 28px;
+    border-radius: 50px;
+    border: none;
+    background: #f0f0f0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #333;
+}
+
+.mode-btn.active {
+    background: #7d3c98;
+    color: white;
+}
+
+.mode-btn:hover {
+    background: #a569bd;
+    color: white;
+}
+
+.mode-content {
+    display: none;
+}
+
+.mode-content.active {
+    display: block;
+}
+
+/* ТЕСТЫ */
+.test-panel {
+    background: #fcf3e6;
+    border-radius: 24px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.test-panel h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.test-type-group {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.test-type {
+    padding: 14px 32px;
+    border: 3px solid #d7bde2;
+    border-radius: 60px;
+    background: white;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.test-type.active {
+    background: #7d3c98;
+    color: white;
+    border-color: #7d3c98;
+}
+
+.question-count {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.btn {
+    background: #e67e22;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 60px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.btn-green {
+    background: #28b463;
+}
+
+.btn-blue {
+    background: #3498db;
+}
+
+.start-btn {
+    background: #e67e22;
+    font-size: 1.4rem;
+    padding: 16px 48px;
+}
+
+.test-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.progress-badge {
+    background: #7d3c98;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 60px;
+    font-weight: 600;
+}
+
+.score-badge {
+    background: #28b463;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 60px;
+    font-weight: 600;
+}
+
+.test-card {
+    background: white;
+    border-left: 12px solid #7d3c98;
+    border-radius: 28px;
+    padding: 35px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    margin: 20px 0;
+}
+
+.question-word {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #7d3c98;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.context-sentence {
+    background: #fef5e4;
+    padding: 25px;
+    border-radius: 20px;
+    font-size: 1.6rem;
+    text-align: center;
+    margin: 20px 0;
+    border-left: 8px solid #f39c12;
+}
+
+.blank {
+    background: #f1c40f;
+    padding: 5px 18px;
+    border-radius: 14px;
+    font-weight: 900;
+}
+
+.options-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 35px 0 20px;
+}
+
+.option {
+    background: white;
+    border: 3px solid #e0e0e0;
+    border-radius: 50px;
+    padding: 18px 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+}
+
+.option:hover {
+    border-color: #7d3c98;
+    background: #f5eef8;
+}
+
+.option.selected {
+    background: #7d3c98;
+    color: white;
+    border-color: #7d3c98;
+}
+
+.option.correct {
+    background: #28b463;
+    color: white;
+    border-color: #28b463;
+}
+
+.option.incorrect {
+    background: #e74c3c;
+    color: white;
+    border-color: #e74c3c;
+}
+
+.option.disabled {
+    pointer-events: none;
+}
+
+.test-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.feedback {
+    background: #f8f9f9;
+    padding: 20px;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    margin-top: 20px;
+}
+
+.end-btn {
+    background: #e67e22;
+    margin-top: 25px;
+    padding: 12px 40px;
+}
+
+.results-panel {
+    background: #d5f4e6;
+    border-radius: 28px;
+    padding: 30px;
+    margin-top: 30px;
+}
+
+.results-panel h2 {
+    color: #1e8449;
+    margin-bottom: 20px;
+}
+
+.stats {
+    font-size: 1.4rem;
+    margin: 20px 0;
+}
+
+/* СЛОВАРЬ */
+.search-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+#searchInput {
+    flex: 1;
+    padding: 16px;
+    border: 2px solid #d0d3d4;
+    border-radius: 60px;
+    font-size: 1.1rem;
+    min-width: 250px;
+}
+
+.search-btn {
+    background: #7d3c98;
+    padding: 16px 32px;
+}
+
+.generate-btn {
+    background: #f39c12;
+}
+
+.paronym-card {
+    background: #fcf3e6;
+    border-radius: 24px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-left: 10px solid #7d3c98;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h2 {
+    color: #7d3c98;
+    font-size: 2rem;
+}
+
+.fav-btn {
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.fav-btn.active {
+    color: #e67e22;
+}
+
+.meanings-list {
+    margin-top: 20px;
+}
+
+.meaning-item {
+    margin-top: 15px;
+}
+
+.meaning-word {
+    font-size: 1.5rem;
+    color: #2874a6;
+}
+
+.meaning-desc {
+    font-size: 1.1rem;
+    margin: 5px 0;
+}
+
+.meaning-example {
+    background: #fef9e7;
+    padding: 12px;
+    border-radius: 14px;
+}
+
+.generated-contexts {
+    margin-top: 20px;
+    padding: 20px;
+    background: #fff9e6;
+    border-radius: 16px;
+}
+
+.generated-contexts h4 {
+    margin-bottom: 10px;
+}
+
+.context-item {
+    margin: 10px 0;
+    padding: 10px;
+    background: white;
+    border-radius: 12px;
+}
+
+/* СЕТКА СЛОВ */
+.word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.word-chip {
+    background: white;
+    border: 2px solid #bdc3c7;
+    border-radius: 40px;
+    padding: 14px;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.word-chip:hover {
+    border-color: #7d3c98;
+    background: #f5eef8;
+}
+
+.word-chip.favorite {
+    background: #feedcf;
+    border-color: #e67e22;
+}
+
+.word-chip.hard {
+    border-left: 8px solid #e74c3c;
+}
+
+/* ДОСТИЖЕНИЯ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.stats-card, .achievements-card {
+    background: #f8f9fa;
+    border-radius: 30px;
+    padding: 25px;
+}
+
+.stats-card h3, .achievements-card h3 {
+    margin-bottom: 15px;
+}
+
+.stats-content p {
+    font-size: 1.3rem;
+    margin: 10px 0;
+}
+
+.level-badge {
+    background: #7d3c98;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 30px;
+    display: inline-block;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.achievement-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    border: 2px solid #e0e0e0;
+}
+
+.achievement-card.unlocked {
+    border-color: #f1c40f;
+    background: #fff9e6;
+}
+
+.achievement-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.hard-words-section {
+    background: #f8f9fa;
+    border-radius: 30px;
+    padding: 25px;
+    margin: 30px 0;
+}
+
+/* ИЗБРАННОЕ */
+.empty-fav {
+    display: none;
+    text-align: center;
+    padding: 50px;
+    background: #f8f9f9;
+    border-radius: 30px;
+    margin-top: 20px;
+}
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .options-2 {
+        grid-template-columns: 1fr;
+    }
+    
+    .question-word {
+        font-size: 2.2rem;
+    }
+    
+    .mode-btn {
+        width: 100%;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .word-of-day-content {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Паронимы — тренажёр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 ПАРОНИМЫ · ПОЛНЫЙ ТРЕНАЖЁР</h1>
+        
+        <!-- ПАРОНИМ ДНЯ -->
+        <div id="wordOfDayContainer" class="word-of-day">
+            <h3>🌟 ПАРОНИМ ДНЯ</h3>
+            <div id="wordOfDayContent">Загрузка...</div>
+        </div>
+
+        <!-- ПРОГРЕСС-БАР -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <span>📊 Изучено слов</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar" style="width: 0%;"></div>
+            </div>
+            <div class="progress-stats">
+                <span id="learnedCount">0</span> / <span id="totalCount">0</span> пар
+                <span id="xpLevel">Уровень 1 · 0 XP</span>
+            </div>
+        </div>
+
+        <!-- СИНХРОНИЗАЦИЯ -->
+        <div class="cloud-sync">
+            <div class="sync-header">
+                <span>☁️ ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ</span>
+                <div>
+                    <button id="exportDriveBtn" class="cloud-btn">💾 Экспорт</button>
+                    <button id="importDriveBtn" class="cloud-btn">📂 Импорт</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- НАВИГАЦИЯ -->
+        <div class="mode-bar">
+            <button class="mode-btn active" data-mode="test">🎯 ТЕСТ</button>
+            <button class="mode-btn" data-mode="dictionary">📖 СЛОВАРЬ</button>
+            <button class="mode-btn" data-mode="stats">🏆 ДОСТИЖЕНИЯ</button>
+            <button class="mode-btn" data-mode="favorites">⭐ ИЗБРАННОЕ</button>
+        </div>
+
+        <!-- ========== ТЕСТ ========== -->
+        <div id="testMode" class="mode-content active">
+            <div class="test-panel">
+                <h2>⚙️ ТЕСТ (адаптивный алгоритм Anki)</h2>
+                <div class="test-type-group">
+                    <button id="typeMeaningBtn" class="test-type">📝 ЗНАЧЕНИЕ</button>
+                    <button id="typeContextBtn" class="test-type active">🖋️ КОНТЕКСТ</button>
+                </div>
+                <div class="question-count">
+                    <button class="btn btn-green" data-questions="5">5</button>
+                    <button class="btn btn-green active" data-questions="10">10</button>
+                    <button class="btn btn-green" data-questions="20">20</button>
+                    <button class="btn btn-green" data-questions="all">🎲 ВСЕ</button>
+                </div>
+                <button id="startTestBtn" class="btn start-btn">🚀 СТАРТ</button>
+            </div>
+
+            <div id="testZone" style="display:none;">
+                <div class="test-header">
+                    <span id="progress" class="progress-badge"></span>
+                    <span id="score" class="score-badge">✅ 0</span>
+                </div>
+                <div id="testCard" class="test-card">
+                    <div id="contextBox" class="context-sentence"></div>
+                    <div id="wordBox" class="question-word"></div>
+                    <div id="optionsContainer" class="options-2"></div>
+                    <div class="test-actions">
+                        <button id="checkBtn" class="btn btn-green">✅ ПРОВЕРИТЬ</button>
+                        <button id="nextBtn" style="display:none;" class="btn btn-blue">⏩ ДАЛЕЕ</button>
+                    </div>
+                    <div id="feedbackArea" class="feedback" style="display:none;"></div>
+                </div>
+                <button id="endTestBtn" class="btn end-btn">🏁 ЗАВЕРШИТЬ</button>
+            </div>
+
+            <div id="resultsPanel" class="results-panel" style="display:none;">
+                <h2>📊 РЕЗУЛЬТАТЫ</h2>
+                <div id="stats" class="stats"></div>
+                <div id="details"></div>
+                <button id="newTestBtn" class="btn btn-green">🔄 НОВЫЙ ТЕСТ</button>
+            </div>
+        </div>
+
+        <!-- ========== СЛОВАРЬ ========== -->
+        <div id="dictionaryMode" class="mode-content">
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="🔍 Поиск паронима...">
+                <button id="searchBtn" class="btn search-btn">ПОИСК</button>
+                <button id="generateContextBtn" class="btn generate-btn">✨ СГЕНЕРИРОВАТЬ КОНТЕКСТ</button>
+            </div>
+            <div id="paronymCard" class="paronym-card" style="display:none;">
+                <div class="card-header">
+                    <h2 id="pairTitle"></h2>
+                    <button id="favDictBtn" class="fav-btn">☆</button>
+                </div>
+                <div id="meaningsList"></div>
+                <div id="generatedContexts" class="generated-contexts"></div>
+            </div>
+            <h3>📋 ВСЕ ПАРОНИМЫ (200+ ПАР)</h3>
+            <div id="allWordsGrid" class="word-grid"></div>
+        </div>
+
+        <!-- ========== ДОСТИЖЕНИЯ ========== -->
+        <div id="statsMode" class="mode-content">
+            <div class="stats-grid">
+                <div class="stats-card">
+                    <h3>📊 ВАША СТАТИСТИКА</h3>
+                    <div class="stats-content">
+                        <div id="userLevel" class="level-badge">Уровень 1</div>
+                        <p>⭐ Всего XP: <span id="totalXP">0</span></p>
+                        <p>📚 Изучено пар: <span id="totalLearned">0</span></p>
+                        <p>✅ Правильных ответов: <span id="totalCorrect">0</span></p>
+                        <p>🎯 Тестов пройдено: <span id="totalTests">0</span></p>
+                    </div>
+                </div>
+                <div class="achievements-card">
+                    <h3>🏆 ДОСТИЖЕНИЯ</h3>
+                    <div id="achievementsGrid" class="achievements-grid"></div>
+                </div>
+            </div>
+            <div class="hard-words-section">
+                <h3>⚡ СЛОЖНЫЕ СЛОВА (Anki-алгоритм)</h3>
+                <div id="hardWordsGrid" class="word-grid"></div>
+            </div>
+        </div>
+
+        <!-- ========== ИЗБРАННОЕ ========== -->
+        <div id="favoritesMode" class="mode-content">
+            <h2>⭐ ИЗБРАННОЕ</h2>
+            <div id="favoritesGrid" class="word-grid"></div>
+            <div id="emptyFav" class="empty-fav">⭐ Нет избранных</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
